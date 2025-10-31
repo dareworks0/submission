@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebMobi Product Strategy: From Registration to Recognition</title>
+    <style>
+        /* --- Global & Layout Styles --- */
+        :root {
+            --color-primary: #667eea;
+            --color-secondary: #764ba2;
+            --color-dark: #1a202c;
+            --color-light: #f7fafc;
+            --color-success: #48bb78;
+            --color-info: #4299e1;
+            --color-warning: #ed8936;
+            --color-danger: #f56565;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--color-light);
+            color: var(--color-dark);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+            padding: 20px 50px;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropbtn {
+            background-color: white;
+            color: var(--color-dark);
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .dropbtn:hover {
+            background-color: #e2e8f0;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 250px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 100;
+            border-radius: 8px;
+            /* FIX: Removed margin-top which caused the gap. Set top to 100% */
+            top: 100%;
+            overflow: hidden;
+            right: 0;
+            padding-top: 5px; /* Added padding for visual spacing inside */
+            padding-bottom: 5px;
+        }
+
+        .dropdown-content a {
+            color: var(--color-dark);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .dropdown-content a:hover {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .content-section {
+            padding: 50px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* --- Standardized Content Window --- */
+        .content-window {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
+
+
+        /* --- Executive Summary Styles --- */
+        /* Styles moved to .content-window */
+        /*
+        #summary-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
+        */
+
+        .summary-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .summary-header h2 {
+            font-size: 38px;
+            color: var(--color-dark);
+            margin-bottom: 5px;
+            font-weight: 800;
+        }
+
+        .summary-header p {
+            font-size: 16px;
+            color: #718096;
+        }
+
+        .summary-item {
+            margin-bottom: 40px;
+            padding: 25px;
+            border-left: 5px solid var(--color-secondary);
+            background: #f7fafc;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .summary-item h3 {
+            font-size: 24px;
+            color: var(--color-dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        /* REMOVED Emoji content from ::before */
+        .summary-item h3::before {
+            content: '';
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .summary-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .summary-list li {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 6px;
+            font-size: 15px;
+            border-left: 3px solid var(--color-primary);
+            flex-basis: calc(50% - 10px);
+            box-sizing: border-box;
+            line-height: 1.4;
+        }
+
+        .summary-list strong {
+            color: var(--color-secondary);
+        }
+
+        .metric-box-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            gap: 20px;
+        }
+
+        .metric-box {
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            width: 200px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .metric-box.green { background: var(--color-success); }
+        .metric-box.red { background: var(--color-danger); }
+        .metric-box.blue { background: var(--color-info); }
+        .metric-box.purple { background: var(--color-secondary); }
+
+
+        .metric-box .value {
+            font-size: 32px;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .metric-box .label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .summary-section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding-left: 10px;
+            border-left: 3px solid var(--color-primary);
+        }
+        
+        .competitive-map {
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px;
+            border: 2px dashed #cbd5e0;
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        .competitive-map p {
+            font-size: 14px;
+            color: #718096;
+        }
+        .competitive-map strong {
+            color: var(--color-dark);
+            font-size: 18px;
+        }
+
+
+        /* --- Matrix & Roadmap Specific Styles --- */
+
+        /* Feature Priority Matrix Styles */
+        #matrix-wrapper .matrix {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            border: 3px solid var(--color-dark);
+            margin: 30px 0;
+            background: var(--color-light);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        #matrix-wrapper .quadrant {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        #matrix-wrapper .q1 { top: 0; right: 0; background: rgba(72, 187, 120, 0.1); border-left: 2px dashed #cbd5e0; border-bottom: 2px dashed #cbd5e0; }
+        #matrix-wrapper .q2 { top: 0; left: 0; background: rgba(66, 153, 225, 0.1); border-right: 2px dashed #cbd5e0; border-bottom: 2px dashed #cbd5e0; }
+        #matrix-wrapper .q3 { bottom: 0; left: 0; background: rgba(237, 137, 54, 0.1); border-right: 2px dashed #cbd5e0; border-top: 2px dashed #cbd5e0; }
+        #matrix-wrapper .q4 { bottom: 0; right: 0; background: rgba(245, 101, 101, 0.1); border-left: 2px dashed #cbd5e0; border-top: 2px dashed #cbd5e0; }
+        #matrix-wrapper .quadrant-label {
+            font-weight: bold;
+            color: var(--color-dark);
+            margin-bottom: 15px;
+            font-size: 16px;
+            text-align: center;
+        }
+        #matrix-wrapper .feature {
+            background: white;
+            padding: 10px 15px;
+            margin: 8px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            font-size: 13px;
+            border-left: 4px solid;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        #matrix-wrapper .feature:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        #matrix-wrapper .high { border-color: var(--color-success); }
+        #matrix-wrapper .medium { border-color: var(--color-info); }
+        #matrix-wrapper .low { border-color: var(--color-danger); }
+        #matrix-wrapper .axis-label {
+            position: absolute;
+            font-weight: bold;
+            color: var(--color-dark);
+            font-size: 14px;
+        }
+        #matrix-wrapper .x-axis { bottom: -35px; left: 50%; transform: translateX(-50%); }
+        #matrix-wrapper .y-axis { left: -80px; top: 50%; transform: translateY(-50%) rotate(-90deg); }
+        #matrix-wrapper .axis-arrow { position: absolute; color: #4a5568; font-size: 20px; }
+        #matrix-wrapper .arrow-right { right: -30px; top: 50%; transform: translateY(-50%); }
+        #matrix-wrapper .arrow-up { left: 50%; top: -30px; transform: translateX(-50%); }
+        #matrix-wrapper .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        #matrix-wrapper .legend-item { display: flex; align-items: center; gap: 10px; }
+        #matrix-wrapper .legend-box { width: 20px; height: 20px; border-radius: 4px; border-left: 4px solid; }
+
+
+        /* Product Roadmap Styles */
+        /* Removed redundant .container-roadmap styles */
+        /*
+        #roadmap-content .container-roadmap {
+            padding: 50px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
+        */
+        #roadmap-wrapper .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+        #roadmap-wrapper .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--color-primary), var(--color-secondary));
+            transform: translateX(-50%);
+        }
+        #roadmap-wrapper .phase {
+            position: relative;
+            margin-bottom: 80px;
+            display: flex;
+            align-items: center;
+        }
+        #roadmap-wrapper .phase:nth-child(odd) { flex-direction: row; }
+        #roadmap-wrapper .phase:nth-child(even) { flex-direction: row-reverse; }
+        #roadmap-wrapper .phase-content {
+            width: 45%;
+            padding: 30px;
+            background: #f7fafc;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 5px solid;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        #roadmap-wrapper .phase-content:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+        #roadmap-wrapper .phase:nth-child(1) .phase-content { border-color: var(--color-success); }
+        #roadmap-wrapper .phase:nth-child(2) .phase-content { border-color: var(--color-info); }
+        #roadmap-wrapper .phase:nth-child(3) .phase-content { border-color: var(--color-warning); }
+        #roadmap-wrapper .phase:nth-child(4) .phase-content { border-color: var(--color-secondary); }
+        #roadmap-wrapper .phase-number {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: white;
+            border: 4px solid;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            z-index: 10;
+        }
+        #roadmap-wrapper .phase:nth-child(1) .phase-number { background: var(--color-success); border-color: var(--color-success); }
+        #roadmap-wrapper .phase:nth-child(2) .phase-number { background: var(--color-info); border-color: var(--color-info); }
+        #roadmap-wrapper .phase:nth-child(3) .phase-number { background: var(--color-warning); border-color: var(--color-warning); }
+        #roadmap-wrapper .phase:nth-child(4) .phase-number { background: var(--color-secondary); border-color: var(--color-secondary); }
+        #roadmap-wrapper .phase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        #roadmap-wrapper .phase-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-dark);
+        }
+        #roadmap-wrapper .phase-timeline {
+            background: #e2e8f0;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        #roadmap-wrapper .phase-goal {
+            font-size: 15px;
+            color: #4a5568;
+            font-style: italic;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 3px solid #cbd5e0;
+        }
+        #roadmap-wrapper .features-list {
+            list-style: none;
+        }
+        #roadmap-wrapper .features-list li {
+            padding: 12px 15px;
+            background: white;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 3px solid #cbd5e0;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        #roadmap-wrapper .features-list li:hover {
+            background: #edf2f7;
+            border-left-color: var(--color-primary);
+            transform: translateX(5px);
+        }
+        #roadmap-wrapper .features-list li::before {
+            content: '✓';
+            color: var(--color-success);
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 16px;
+        }
+        #roadmap-wrapper .metrics {
+            margin-top: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-radius: 8px;
+        }
+        #roadmap-wrapper .metrics-title {
+            font-weight: 700;
+            color: var(--color-dark);
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        #roadmap-wrapper .metrics-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        #roadmap-wrapper .metric-badge {
+            background: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #4a5568;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .content-window {
+                padding: 20px;
+            }
+            .header {
+                flex-direction: column; /* Stack header on mobile */
+                padding: 20px;
+            }
+            .header h1 {
+                margin-bottom: 20px; /* Space between title and dropdown */
+            }
+            .dropdown {
+                width: 100%; /* Make dropdown full width */
+            }
+            .dropbtn {
+                width: 100%; /* Make button full width */
+                box-sizing: border-box;
+            }
+            .dropdown-content {
+                width: 100%; /* Make menu full width */
+                box-sizing: border-box;
+                top: 100%; /* Ensure it's right below button */
+                right: auto;
+                left: 0;
+            }
+
+            .summary-list li { flex-basis: 100%; }
+            .metric-box-container { flex-direction: column; align-items: center; }
+            .metric-box { width: 90%; }
+
+            /* Roadmap Responsive */
+            #roadmap-wrapper .timeline::before { left: 30px; }
+            #roadmap-wrapper .phase { flex-direction: column !important; align-items: flex-start; padding-left: 80px; }
+            #roadmap-wrapper .phase-content { width: 100%; }
+            #roadmap-wrapper .phase-number { left: 30px; }
+            /* #roadmap-wrapper .container-roadmap { padding: 20px; } */ /* No longer needed */
+
+             /* Matrix Responsive */
+            #matrix-wrapper .matrix { height: auto; } /* Allow matrix to grow on mobile */
+            #matrix-wrapper .quadrant { width: 100%; height: auto; position: relative; border-left: none !important; border-right: none !important; border-top: none; border-bottom: 2px dashed #cbd5e0; }
+            #matrix-wrapper .q1, #matrix-wrapper .q2, #matrix-wrapper .q3, #matrix-wrapper .q4 { position: relative; width: 100%; height: auto; border: none; margin-bottom: 10px; padding: 20px 10px; }
+            #matrix-wrapper .q1 { order: 1; }
+            #matrix-content .q2 { order: 2; }
+            #matrix-content .q3 { order: 3; }
+            #matrix-content .q4 { order: 4; border-bottom: none; } /* No border on last item */
+            #matrix-content .axis-label, #matrix-content .axis-arrow { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>WebMobi Product Strategy</h1>
+        <div class="dropdown">
+            <button class="dropbtn">View Artifacts ▼</button>
+            <div class="dropdown-content">
+                <a onclick="showSection('summary')">Executive Summary</a>
+                <a onclick="showSection('matrix')">Feature Priority Matrix</a>
+                <a onclick="showSection('roadmap')">12-Month Product Roadmap</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- #################################### 1. EXECUTIVE SUMMARY (Homepage) #################################### -->
+    <div id="summary-section" class="content-section active">
+        <div id="summary-content" class="content-window">
+            <div class="summary-header">
+                <h2>WebMobi Platform Integration Strategy</h2>
+                <p>Executive Summary & Strategic Recommendations | Prepared by: <strong>Darshan Kakad</strong> | Date: <strong>October 31, 2025</strong></p>
+            </div>
+
+            <div class="summary-item">
+                <h3>Key Insights & Pain Points</h3>
+                <p class="summary-section-title">The Problem We Solve: <strong>Manual, Fragmented Workflow</strong></p>
+                <ul class="summary-list">
+                    <li><strong>Manual Data Transfer:</strong> 3-5 hour delays and frequent errors moving attendee data.</li>
+                    <li><strong>No Automated Issuance:</strong> Certificate generation requires manual triggering (eliminates "set it and forget it").</li>
+                    <li><strong>Fragmented Tracking:</strong> Compliance reporting requires jumping between 2 separate systems.</li>
+                    <li><strong>Need for Bulk:</strong> Educational institutions waste 15-20 hours/month on repetitive certificate tasks.</li>
+                </ul>
+                
+                <p class="summary-section-title">North Star Metric (Goal)</p>
+                <div class="metric-box-container">
+                    <div class="metric-box purple">
+                        <span class="value">< 10 min</span>
+                        <span class="label">Time from Event End to Certificate Delivered (Target)</span>
+                    </div>
+                    <div class="metric-box red">
+                        <span class="value">3 - 5 days</span>
+                        <span class="label">Current Delivery Time (Manual)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-item">
+                <h3>Strategic Positioning & Competitive Advantage</h3>
+                <p class="summary-section-title">Our Unique Value Proposition (UVP)</p>
+                <p style="font-style: italic; margin-bottom: 20px; font-size: 16px;">"From registration to recognition in one platform—<strong>zero manual exports, zero integration headaches, zero delays</strong>."</p>
+
+                <p class="summary-section-title">Why We Win: The Convergence Play</p>
+                <ul class="summary-list">
+                    <li><strong>vs. Whova (Events):</strong> We offer <strong>Native Certificate Issuance</strong>; they force 3rd-party integration.</li>
+                    <li><strong>vs. Accredible (Certificates):</strong> We include <strong>Event Management</strong> context (speaker names, sessions) which they lack.</li>
+                    <li><strong>vs. Canva (Design):</strong> We combine design flexibility with <strong>Automation and Verification</strong>.</li>
+                </ul>
+                
+                <div class="competitive-map">
+                    <p><strong>Competitive Positioning Map Placeholder</strong></p>
+                    <p>WebMobi sits at the convergence of Event Management (Whova's strength) and Certificate Functionality (Accredible's strength).</p>
+                </div>
+            </div>
+
+            <div class="summary-item">
+                <h3>Business Case & Investment Rationale</h3>
+                <p class="summary-section-title">Key Investment Details</p>
+                <ul class="summary-list">
+                    <li><strong>Total Year 1 Investment:</strong> ~$575K (Engineering, Design, Infrastructure).</li>
+                    <li><strong>Payback Period:</strong> 13 Months (Breakeven Month 1, Year 2).</li>
+                    <li><strong>3-Year NPV (Net Present Value):</strong> $1.8M (Highly profitable growth).</li>
+                </ul>
+
+                <p class="summary-section-title">Expected Year 1 Return (ARR & Savings)</p>
+                <div class="metric-box-container">
+                    <div class="metric-box green">
+                        <span class="value">+$450K</span>
+                        <span class="label">Total Additional ARR (Conversions + Expansion)</span>
+                    </div>
+                    <div class="metric-box blue">
+                        <span class="value">-$120K</span>
+                        <span class="label">Total Annual Cost Savings (Support/Onboarding)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-item">
+                <h3>Recommended Next Steps & Phasing</h3>
+                <p class="summary-section-title">Immediate Actions (Week 1-2)</p>
+                <ul class="summary-list">
+                    <li><strong>Recruit 10 Beta Users</strong> (2 per persona) for 45-min workflow validation interviews.</li>
+                    <li><strong>Technical Spike:</strong> Rapidly prototype the API/Webhook system feasibility and load test the <strong>1000+ concurrent certificate generation</strong>.</li>
+                </ul>
+                <p class="summary-section-title">Roadmap Summary</p>
+                <ul class="summary-list">
+                    <li><strong>Phase 1 (M1-3): Foundation:</strong> Focus on <strong>Auto-Sync, Bulk Generation, Basic Triggers</strong> (Quick Wins).</li>
+                    <li><strong>Phase 2 (M4-6): Enhancement:</strong> Build <strong>Unified Analytics</strong> and advanced conditional logic.</li>
+                    <li><strong>Phase 3 (M7-9): Differentiation:</strong> Introduce <strong>Learning Pathways</strong> and Multi-language support.</li>
+                    <li><strong>Phase 4 (M10-12): Scale:</strong> Deploy <strong>White-label Branding</strong> and Enterprise Security (SSO/SAML).</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- #################################### 2. FEATURE PRIORITY MATRIX #################################### -->
+    <div id="matrix-section" class="content-section">
+        <div id="matrix-wrapper" class="content-window">
+            <h1 style="text-align: center; color: var(--color-dark); margin-bottom: 10px;">Feature Priority Matrix</h1>
+            <p class="subtitle" style="text-align: center; color: #718096; margin-bottom: 40px;">WebMobi Platform Integration Strategy</p>
+        
+            <div class="matrix">
+                <!-- Axis Labels -->
+                <div class="axis-label y-axis">IMPACT →</div>
+                <div class="axis-label x-axis">EFFORT →</div>
+                <div class="axis-arrow arrow-right">→</div>
+                <div class="axis-arrow arrow-up">↑</div>
+                
+                <!-- Quadrant 1: High Impact, Low Effort -->
+                <div class="quadrant q1">
+                    <div class="quadrant-label" style="color: var(--color-success);">HIGH PRIORITY<br>(Quick Wins)</div>
+                    <div class="feature high">
+                        <strong>Auto-Sync Integration</strong><br>
+                        Eliminates manual data transfer (P-A, P-C)
+                    </div>
+                    <div class="feature high">
+                        <strong>Bulk Certificate Generation</strong><br>
+                        Serves high-volume users (Persona C)
+                    </div>
+                    <div class="feature high">
+                        <strong>Attendance-Based Triggers</strong><br>
+                        Enables compliance tracking (Persona B)
+                    </div>
+                </div>
+                
+                <!-- Quadrant 2: High Impact, High Effort -->
+                <div class="quadrant q2">
+                    <div class="quadrant-label" style="color: var(--color-info);">MEDIUM PRIORITY<br>(Major Projects)</div>
+                    <div class="feature medium">
+                        <strong>Conditional Certificate Issuance</strong><br>
+                        Complex multi-criteria rules engine
+                    </div>
+                    <div class="feature medium">
+                        <strong>Unified Analytics Dashboard</strong><br>
+                        Cross-platform data aggregation
+                    </div>
+                    <div class="feature medium">
+                        <strong>Multi-language Support</strong><br>
+                        Translation + cultural customization
+                    </div>
+                </div>
+                
+                <!-- Quadrant 3: Low Impact, Low Effort -->
+                <div class="quadrant q3">
+                    <div class="quadrant-label" style="color: var(--color-warning);">MEDIUM PRIORITY<br>(Fill-ins)</div>
+                    <div class="feature medium">
+                        <strong>Template Library Expansion</strong><br>
+                        Add 50+ professional designs
+                    </div>
+                </div>
+                
+                <!-- Quadrant 4: Low Impact, High Effort -->
+                <div class="quadrant q4">
+                    <div class="quadrant-label" style="color: var(--color-danger);">LOW PRIORITY<br>(Defer/Reassess)</div>
+                    <div class="feature low">
+                        <strong>White-label Branding Suite</strong><br>
+                        Enterprise feature for later phases (P-A, P-C)
+                    </div>
+                </div>
+            </div>
+            
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-box high" style="border-color: var(--color-success);"></div>
+                    <span><strong>HIGH Priority:</strong> Immediate focus (Phase 1)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box medium" style="border-color: var(--color-info);"></div>
+                    <span><strong>MEDIUM Priority:</strong> Phase 2-3 development</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box low" style="border-color: var(--color-danger);"></div>
+                    <span><strong>LOW Priority:</strong> Phase 4+ or future consideration</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- #################################### 3. PRODUCT ROADMAP #################################### -->
+    <div id="roadmap-section" class="content-section">
+        <div id="roadmap-wrapper" class="content-window">
+            <h1 style="text-align: center; color: var(--color-dark); margin-bottom: 15px;">12-Month Product Roadmap</h1>
+            <p class="subtitle" style="text-align: center; color: #718096; margin-bottom: 50px;">WebMobi Platform Integration Strategy • October 2025 - September 2026</p>
+            
+            <div class="timeline">
+                <!-- Phase 1 -->
+                <div class="phase">
+                    <div class="phase-number" style="background: var(--color-success); border-color: var(--color-success);">1</div>
+                    <div class="phase-content">
+                        <div class="phase-header">
+                            <div class="phase-title">Foundation</div>
+                            <div class="phase-timeline">Months 1-3</div>
+                        </div>
+                        <div class="phase-goal">
+                            <strong>Goal:</strong> "Connect & Automate" — Eliminate manual data transfer and establish core integration
+                        </div>
+                        <ul class="features-list">
+                            <li>API-based <strong>auto-sync</strong> (events $\leftrightarrow$ certificates platforms)</li>
+                            <li><strong>Bulk certificate generation</strong> with CSV import validation</li>
+                            <li>Basic <strong>conditional triggers</strong> (attendance marked complete)</li>
+                            <li>Expanded template library (+50 professional designs)</li>
+                        </ul>
+                        <div class="metrics">
+                            <div class="metrics-title">Success Metrics</div>
+                            <div class="metrics-list">
+                                <span class="metric-badge">70% users enable auto-sync</span>
+                                <span class="metric-badge">50% error reduction</span>
+                                <span class="metric-badge">200+ bulk certs weekly</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="phase">
+                    <div class="phase-number" style="background: var(--color-info); border-color: var(--color-info);">2</div>
+                    <div class="phase-content">
+                        <div class="phase-header">
+                            <div class="phase-title">Enhancement</div>
+                            <div class="phase-timeline">Months 4-6</div>
+                        </div>
+                        <div class="phase-goal">
+                            <strong>Goal:</strong> "Track & Optimize" — Provide unified visibility and improve user experience
+                        </div>
+                        <ul class="features-list">
+                            <li><strong>Unified analytics dashboard</strong> (events + certificates in one view)</li>
+                            <li>Advanced conditional logic (multi-criteria triggers, e.g., $\ge$ 80% attendance)</li>
+                            <li>Email delivery tracking (open rates, click-throughs)</li>
+                            <li>Certificate <strong>verification portal</strong> (QR code + unique URL)</li>
+                        </ul>
+                        <div class="metrics">
+                            <div class="metrics-title">Success Metrics</div>
+                            <div class="metrics-list">
+                                <span class="metric-badge">60% monthly dashboard access</span>
+                                <span class="metric-badge">40% delivery improvement</span>
+                                <span class="metric-badge">80% satisfaction score</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="phase">
+                    <div class="phase-number" style="background: var(--color-warning); border-color: var(--color-warning);">3</div>
+                    <div class="phase-content">
+                        <div class="phase-header">
+                            <div class="phase-title">Differentiation</div>
+                            <div class="phase-timeline">Months 7-9</div>
+                        </div>
+                        <div class="phase-goal">
+                            <strong>Goal:</strong> "Scale & Stand Out" — Deliver unique features competitors lack
+                        </div>
+                        <ul class="features-list">
+                            <li>Event-to-certificate <strong>learning pathways</strong> (stackable credentials)</li>
+                            <li><strong>Multi-language</strong> certificate support (5 initial languages)</li>
+                            <li><strong>Compliance reporting suite</strong> (training hours, completion rates)</li>
+                            <li>Mobile app for certificate acceptance/sharing</li>
+                        </ul>
+                        <div class="metrics">
+                            <div class="metrics-title">Success Metrics</div>
+                            <div class="metrics-list">
+                                <span class="metric-badge">30% compliance adoption</span>
+                                <span class="metric-badge">25% engagement increase</span>
+                                <span class="metric-badge">15% enterprise growth</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 4 -->
+                <div class="phase">
+                    <div class="phase-number" style="background: var(--color-secondary); border-color: var(--color-secondary);">4</div>
+                    <div class="phase-content">
+                        <div class="phase-header">
+                            <div class="phase-title">Scale</div>
+                            <div class="phase-timeline">Months 10-12</div>
+                        </div>
+                        <div class="phase-goal">
+                            <strong>Goal:</strong> "Enterprise & Ecosystem" — Enable enterprise adoption and build marketplace
+                        </div>
+                        <ul class="features-list">
+                            <li><strong>White-label branding</strong> suite (custom domains, emails)</li>
+                            <li>API marketplace for third-party integrations (LMS/CRM)</li>
+                            <li>Advanced security (SSO, SAML, role-based access)</li>
+                            <li>AI-powered certificate design recommendations</li>
+                        </ul>
+                        <div class="metrics">
+                            <div class="metrics-title">Success Metrics</div>
+                            <div class="metrics-list">
+                                <span class="metric-badge">20 enterprise clients</span>
+                                <span class="metric-badge">10+ API integrations</span>
+                                <span class="metric-badge">50% YoY revenue growth</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Array of all section IDs
+        const sections = ['summary', 'matrix', 'roadmap'];
+
+        function showSection(sectionId) {
+            // Validate sectionId against the defined sections
+            if (!sections.includes(sectionId)) {
+                console.error(`Attempted to show unknown section: ${sectionId}`);
+                return;
+            }
+
+            // Hide all sections
+            sections.forEach(id => {
+                const element = document.getElementById(id + '-section');
+                if (element) {
+                    element.classList.remove('active');
+                }
+            });
+
+            // Show the selected section
+            const targetElement = document.getElementById(sectionId + '-section');
+            if (targetElement) {
+                targetElement.classList.add('active');
+                
+                // Update hash in URL for bookmarking/linking
+                window.location.hash = sectionId;
+            }
+        }
+
+        // Initialize the page to show the correct section
+        document.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.substring(1); 
+            
+            // Show the section based on the URL hash, otherwise default to 'summary'
+            if (hash === 'matrix' || hash === 'roadmap') {
+                showSection(hash);
+            } else {
+                showSection('summary');
+            }
+        });
+
+        // Optional: Listen for hash changes (e.g., browser back/forward buttons)
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash.substring(1);
+            if (sections.includes(hash)) {
+                showSection(hash);
+            } else {
+                showSection('summary');
+            }
+        });
+    </script>
+
+</body>
+</html>
+
+
